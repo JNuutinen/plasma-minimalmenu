@@ -205,17 +205,7 @@ PlasmaCore.Dialog {
                 pageList.currentItem.itemGrid.forceActiveFocus()
                 pageList.currentItem.itemGrid.currentIndex = 0
             }
-        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
-            event.accepted = true
-            if (pageList.currentItem && pageList.currentItem.itemGrid) {
-                pageList.currentItem.itemGrid.forceActiveFocus()
-                // Horizontal Navigation starten
-                if (event.key === Qt.Key_Left)
-                    pageList.currentItem.itemGrid.currentIndex = pageList.currentItem.itemGrid.count - 1
-                else
-                    pageList.currentItem.itemGrid.currentIndex = 0
-            }
-        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
             event.accepted = true
             if (text != "" && pageList.currentItem.itemGrid.count > 0) {
                 pageList.currentItem.itemGrid.tryActivate(0, 0)
