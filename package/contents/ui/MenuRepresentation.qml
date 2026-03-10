@@ -197,18 +197,24 @@ PlasmaCore.Dialog {
             runnerModel.query = text;
         }
 
+        
         Keys.onPressed: {
-            if (event.key === Qt.Key_Down) {
-                pageList.currentItem.itemGrid.focus = true;
-                pageList.currentItem.itemGrid.currentIndex = 0;
-            } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                if (text != "" && pageList.currentItem.itemGrid.count > 0) {
-                    pageList.currentItem.itemGrid.tryActivate(0, 0);
-                    pageList.currentItem.itemGrid.model.trigger(0, "", null);
-                    root.visible = false;
-                }
+        if (event.key === Qt.Key_Down) {
+            event.accepted = true
+            if (pageList.currentItem && pageList.currentItem.itemGrid) {
+                pageList.currentItem.itemGrid.forceActiveFocus()
+                pageList.currentItem.itemGrid.currentIndex = 0
+            }
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            event.accepted = true
+            if (text != "" && pageList.currentItem.itemGrid.count > 0) {
+                pageList.currentItem.itemGrid.tryActivate(0, 0)
+                pageList.currentItem.itemGrid.model.trigger(0, "", null)
+                root.visible = false
             }
         }
+
+    }
         
         onEditingFinished: {
             if (text == "") {
